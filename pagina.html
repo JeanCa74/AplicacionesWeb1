@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=divice-width. initial-scale=1.0">
+
+        <title>Pagina Web Semantica</title>
+        <link rel="stylesheet" href="estilo.css">
+    </head>
+
+    <body>
+        <header>
+            <h1>Mi Pagina Web Semantica</h1>
+            <nav>
+                <ul>
+                    <li><a href="#home">Inicio</a></li>
+                    <li><a href="#about">Sobre Nosotros</a></li>
+                    <li><a href="#services">Servicios</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section id="home">
+                <h2>Bienvenido</h2>
+                    <p>Esta es la seccion de inicio. Aquipuedes introducir informacion
+                        relevante sobre tu pagina o negocio.
+                    </p>
+            </section>
+
+            <section id="about">
+                <h2>Sobre Nosotros</h2>
+                
+                <article>
+                    <h3>Nuestra Historia</h3>
+                        <p>En esta seccion, cuenta la historia de tu empresa o de ti mismo.
+                            Puedes incluir detalles interesantes y relevantes.
+                        </p>
+                </article>
+
+                <article>
+                    <h3>Equipo</h3>
+                        <p>Presenta a tu equipo o a las personas clave en tu proyecto.
+                            Aquipuedes incluir biografias cortas y fotos.
+                        </p>
+                </article>
+            </section>
+
+            <section id="Services">
+                <h2>Servicios</h2>
+                <article>
+                    <h3>Servicio 1</h3>
+                        <p>Descripcion del primer sevicio que ofreces.</p>
+                </article>
+                <article>
+                    <h3>Servicio 2</h3>
+                        <p>Descripcion del segundo servicio que ofreces.</p>
+                </article>
+            </section>
+
+            <section id="contact">
+                <h2>Contacto</h2>
+                    <p id="parrafo_contacto">Informacion de contacto, como direccion de correo electronico
+                        o numero de telefono
+                    </p>
+            </section>
+        </main>
+
+        <button onclick="cambiartexto()">Click aqui para remplazar el texto</button>
+        <footer>
+            <p>&copy; 2025 Mi Pagina Web. Todos los derechos reservados.</p>
+        </footer>
+
+    </body>
+
+    <script>
+        function cambiartexto()
+        {
+        document.getElementById('parrafo_contacto').textContent = 'Texto Cambiado desde js';
+        }
+    </script>
+
+</html>

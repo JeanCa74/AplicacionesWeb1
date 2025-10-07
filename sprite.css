@@ -1,0 +1,13 @@
+.sprite{
+    background-image: url('fuego.jpg');
+    background-repeat: no-repeat;
+    display: inline-block;
+}
+
+/* Icono 1 */
+.icono1 {
+    width: 1160px;  /* ancho del icono */
+    height: 1260px; /* alto del icono */
+    background-position: 0 0; /* posicion en el sprite */
+    size: 200px;
+}

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro Accesible</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="contenedor">
+        <h1>Registro Accesible</h1>
+
+        <!-- Mensajes -->
+        <div class="error" role="alert" aria-live="polite"></div>
+        <div class="success" role="status" aria-live="polite"></div>
+
+        <form id="formRegistro" aria-label="Formulario de registro" novalidate>
+            <!-- Nombre -->
+            <label class="etiqueta" for="nombre">
+                Nombre completo:
+                <input id="nombre" class="campo" name="nombre" required type="text" minlength="2">
+            </label>
+
+            <!-- Email -->
+            <label class="etiqueta" for="email">
+                Correo electrónico:
+                <input id="email" class="campo" name="email" required type="email">
+            </label>
+
+            <!-- Teléfono -->
+            <label class="etiqueta" for="telefono">
+                Número de teléfono:
+                <input id="telefono" class="campo" name="telefono" required type="tel" pattern="^\+?[0-9]{7,15}$">
+            </label>
+
+            <!-- Método de contacto -->
+            <fieldset>
+                <legend class="etiqueta">Método de contacto preferido:</legend>
+                <label>
+                    <input type="radio" name="contacto" value="telefono" required>
+                    Teléfono
+                </label>
+                <br>
+                <label>
+                    <input type="radio" name="contacto" value="email" required>
+                    Correo electrónico
+                </label>
+            </fieldset>
+
+            <!-- Botón -->
+            <button type="submit">Enviar registro</button>
+        </form>
+    </main>
+
+    <script>
+        const form = document.getElementById("formRegistro");
+        const errorDiv = document.querySelector(".error");
+        const successDiv = document.querySelector(".success");
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            // Ocultar mensajes previos
+            errorDiv.style.display = "none";
+            successDiv.style.display = "none";
+
+            const data = {
+                nombre: form.nombre.value.trim(),
+                email: form.email.value.trim(),
+                telefono: form.telefono.value.trim(),
+                contacto: form.querySelector("input[name='contacto']:checked")
+            };
+
+            const rules = [
+                {
+                    valido: data.nombre.length >= 2,
+                    mensaje: "El nombre debe tener al menos 2 caracteres."
+                },
+                {
+                    valido: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email),
+                    mensaje: "Ingrese un correo electrónico válido."
+                },
+                {
+                    valido: /^\+?[0-9]{7,15}$/.test(data.telefono),
+                    mensaje: "Ingrese un número de teléfono válido (7 a 15 dígitos, opcional +)."
+                },
+                {
+                    valido: data.contacto !== null,
+                    mensaje: "Seleccione un método de contacto preferido."
+                }
+            ];
+
+            const errores = rules
+                .filter(rule => !rule.valido)
+                .map(rule => rule.mensaje);
+
+            if (errores.length > 0) {
+                errorDiv.innerHTML = errores.join("<br>");
+                errorDiv.style.display = "block";
+            } else {
+                successDiv.textContent = "✅ Registro enviado correctamente.";
+                successDiv.style.display = "block";
+                form.reset();
+            }
+        });
+    </script>
+</body>
+</html>
